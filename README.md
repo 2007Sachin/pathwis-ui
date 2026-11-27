@@ -1,6 +1,13 @@
 # Pathwisse
 
-Pathwisse is an AI-powered learning and career management system. This repository contains the initial product foundation and a responsive onboarding shell for the future voice-led experience.
+Pathwisse is an AI-powered learning and career management system. This repository holds the product foundation: a responsive, 7-step onboarding flow designed to be completed by voice or by tapping, ending in career matches and a roadmap.
+
+```mermaid
+flowchart LR
+    G[1 Goal] --> LP[2 Learner profile] --> CI[3 Career intent] --> CM[4 Career matches]
+    CM --> PR[5 Learning preferences] --> R[6 Roadmap] --> U[7 Unlock journey]
+    V[Voice assistant<br/>OpenAI Realtime, WebRTC] -. fills fields .-> G & LP & CI & PR
+```
 
 ## Stack
 
@@ -67,4 +74,8 @@ npm run lint
 npm run build
 ```
 
-The voice UI is intentionally a placeholder in this phase. No microphone capture, mock responses, Supabase data access, or Razorpay flows are implemented yet.
+## Current status
+
+- The voice assistant connects through a server-side OpenAI Realtime session (`app/api/realtime-session`) and a WebRTC client in `lib/realtime/`; assistant tool calls update onboarding fields, which are highlighted when changed by AI.
+- Career matches and roadmaps come from local rules and templates in `lib/career/`.
+- Payments are mocked (`lib/payments/mock-payment.ts`); Supabase and Razorpay variables in `.env.example` are placeholders for later phases.
